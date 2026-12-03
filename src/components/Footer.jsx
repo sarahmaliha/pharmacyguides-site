@@ -48,6 +48,9 @@ export default function Footer() {
             </a>
           </div>
         </div>
+        <p className="mt-6 max-w-3xl text-xs leading-relaxed text-ivory/35">
+          PharmacyGuides, LLC is an independent education and career brand. Content and coaching reflect personal views and experience only, are not affiliated with or endorsed by any current or former employer, and do not represent any pharmaceutical company. Not medical advice, tutoring, clinical instruction, or job placement. No confidential or proprietary employer information is shared here.
+        </p>
       </div>
     </footer>
   )

@@ -148,8 +148,8 @@ export default function MslCoaching() {
                   TikTok
                 </a>
               </div>
-              <p className="mt-6 text-xs text-ivory/40 max-w-md mx-auto leading-relaxed">
-                Coaching and career strategy only: not tutoring, clinical instruction, job placement, or medical advice. Enrollment is not open yet.
+              <p className="mt-6 text-xs text-ivory/40 max-w-lg mx-auto leading-relaxed">
+                Coaching and career strategy only: not tutoring, clinical instruction, job placement, recruiting, or medical advice. Independent of any employer or pharmaceutical company. Enrollment is not open yet.
               </p>
             </div>
           </Reveal>

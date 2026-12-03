@@ -47,7 +47,7 @@ export default function About() {
               My journey didn't follow a straight line. I started in clinical pharmacy and later transitioned into a Medical Science Liaison role in industry. That pivot showed me something important: the gap between traditional pharmacy roles and industry isn't a wall. It's a bridge. You just need the right guidance, clear steps, and someone who understands both sides.
             </p>
             <p>
-              PharmacyGuides is built on real experience, not just theory. My goal is to make complex topics simpler, more practical, and easier to apply. Whether you're preparing for NAPLEX or MPJE, exploring new career paths, or looking for mentorship from someone who's been through it, I'm here to support your next step forward.
+              PharmacyGuides is built on real experience, not just theory. My goal is to make complex topics simpler, more practical, and easier to apply. Whether you're preparing for NAPLEX or MPJE, exploring industry, or looking for coaching from someone who's been through the pivot, I'm here to support your next step forward.
             </p>
             <p>
               Offline and on social, I share the fuller picture of pharmacy life, from study strategies to travel and balance, as Dr. Sarah | Traveling PharmD on{' '}
@@ -73,10 +73,10 @@ export default function About() {
           </div>
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
-              to="/mentorship"
-              className="btn-shimmer inline-flex items-center justify-center px-6 py-3 rounded-xl bg-teal-600 text-white font-semibold hover:bg-teal-700 transition-colors"
+              to="/msl-coaching"
+              className="btn-shimmer inline-flex items-center justify-center px-6 py-3 rounded-xl bg-teal-500 text-white font-semibold hover:bg-teal-400 transition-colors"
             >
-              Let's Connect
+              MSL Coaching Interest List
             </Link>
             <a
               href="https://www.tiktok.com/@pharmacytoks"
@@ -136,9 +136,9 @@ export default function About() {
             </Reveal>
             <Reveal delayMs={90}>
               <div className="hover-lift h-full bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-                <h3 className="font-display font-semibold text-slate-900 text-lg mb-2">Personalized Mentorship</h3>
+                <h3 className="font-display font-semibold text-slate-900 text-lg mb-2">MSL Coaching</h3>
                 <p className="text-slate-600 text-sm">
-                  One-on-one virtual guidance for students and pharmacists navigating burnout, career pivots, or industry transitions.
+                  One-on-one coaching for pharmacists ready to pivot into Medical Affairs and industry. Interest list open until launch.
                 </p>
               </div>
             </Reveal>

@@ -25,8 +25,8 @@ export default function BlogPostLoanPayoff() {
       ]}
       relatedResources={[
         { title: 'Browse Study Guides', url: '/study-guides' },
-        { title: 'Industry Pivot Roadmap', url: '/industry-pivot' },
-        { title: 'Book Mentorship', url: '/mentorship' },
+        { title: 'Free Resources / Industry Pivot', url: '/free-resources#industry-pivot' },
+        { title: 'MSL Coaching Interest List', url: '/msl-coaching' },
       ]}
     >
       <p>
@@ -81,8 +81,8 @@ export default function BlogPostLoanPayoff() {
         Once I started the industry job, most of my travel has been for work. I still get to keep the hotel and airline points, so the trips feel like a perk even when they are on the calendar for work.
       </p>
       <p>
-        If you want the actual roadmap for that kind of move, I laid it out on the{' '}
-        <Link to="/industry-pivot">Industry Pivot</Link> page.
+        If you want the actual roadmap for that kind of move, I laid it out in{' '}
+        <Link to="/free-resources#industry-pivot">Free Resources</Link>.
       </p>
 
       <h2>Intentionality</h2>
@@ -98,8 +98,8 @@ export default function BlogPostLoanPayoff() {
 
       <p>
         Those study guides I built as a side hustle live on the{' '}
-        <Link to="/study-guides">Study Guides</Link> page. And if loans, residency, or “how do I even start?” is weighing on you, we can{' '}
-        <Link to="/mentorship">talk it through in a 30-minute mentorship session</Link>.
+        <Link to="/study-guides">Study Guides</Link> page. And if you’re exploring an industry pivot, join the{' '}
+        <Link to="/msl-coaching">MSL coaching interest list</Link>.
       </p>
     </BlogPostTemplate>
   )

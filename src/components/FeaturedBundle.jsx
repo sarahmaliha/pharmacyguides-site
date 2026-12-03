@@ -30,7 +30,7 @@ export default function FeaturedBundle() {
   return (
     <section
       id="ultimate-bundle-home"
-      className="relative overflow-hidden py-16 sm:py-24 bg-gradient-to-br from-brand-mintLight via-white to-brand-skyLight/50 border-y border-brand-skyPastel/40"
+      className="relative overflow-hidden py-16 sm:py-24 bg-gradient-to-br from-white via-ivory to-teal-50/40 border-y border-midnight-100"
     >
       <div
         className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-brand-skyPastel/35 blur-3xl"
@@ -76,7 +76,7 @@ export default function FeaturedBundle() {
               </p>
               <Link
                 to="/study-guides#ultimate-bundle"
-                className="btn-shimmer inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-teal-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-teal-600/25 hover:bg-teal-700 transition-colors"
+                className="btn-shimmer inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-teal-500 text-white font-semibold text-sm sm:text-base shadow-glow hover:bg-teal-400 transition-colors"
               >
                 See the Ultimate Bundle
               </Link>

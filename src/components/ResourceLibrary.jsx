@@ -63,7 +63,7 @@ export default function ResourceLibrary() {
       setPreparingPdf(false)
     }
   }
-  const isOnIndustryPivotPage = pathname === '/industry-pivot'
+  const isOnIndustryPivotPage = pathname === '/free-resources' || pathname === '/industry-pivot'
   const isOnStudyGuidesPage = pathname === '/study-guides'
 
   const filtered = useMemo(() => {
@@ -242,7 +242,7 @@ export default function ResourceLibrary() {
                   </button>
                 ) : (
                   <Link
-                    to="/industry-pivot#your-path-to-becoming-an-msl"
+                    to="/free-resources#your-path-to-becoming-an-msl"
                     className="block w-full py-2.5 rounded-xl border-2 border-teal-500 text-teal-600 font-semibold text-sm hover:bg-teal-50 transition-colors text-center"
                   >
                     Learn More
@@ -276,7 +276,7 @@ export default function ResourceLibrary() {
                   </button>
                 ) : (
                   <Link
-                    to="/industry-pivot#functional-areas"
+                    to="/free-resources#functional-areas"
                     className="block w-full py-2.5 rounded-xl border-2 border-teal-500 text-teal-600 font-semibold text-sm hover:bg-teal-50 transition-colors text-center"
                   >
                     Learn More

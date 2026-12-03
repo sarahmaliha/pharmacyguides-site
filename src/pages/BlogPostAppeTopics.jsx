@@ -21,8 +21,8 @@ export default function BlogPostAppeTopics() {
       ]}
       relatedResources={[
         { title: 'Browse Study Guides', url: '/study-guides' },
-        { title: 'Book Mentorship', url: '/mentorship' },
-        { title: 'Wellness Hub', url: '/wellness' },
+        { title: 'Free Resources', url: '/free-resources' },
+        { title: 'Read the Blog', url: '/blog' },
       ]}
     >
       <p>

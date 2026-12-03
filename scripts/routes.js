@@ -9,22 +9,19 @@ export { BASE_URL }
 export const ROUTES = [
   '/',
   '/study-guides',
-  '/industry-pivot',
-  '/wellness',
-  '/mentorship',
+  '/msl-coaching',
+  '/free-resources',
   '/blog',
   '/blog/top-5-appe-disease-states',
   '/blog/how-i-paid-off-pharmacy-school-loans',
   '/blog/4-career-lessons-id-give-my-younger-self',
   '/blog/retail-pharmacy-to-msl',
-  '/about',
 ]
 
-/** Higher priority for pages that drive sales. */
+/** Higher priority for pages that drive sales / primary offers. */
 export function routePriority(path) {
   if (path === '/') return '1.0'
-  if (path === '/study-guides' || path === '/mentorship') return '0.9'
+  if (path === '/study-guides' || path === '/msl-coaching') return '0.9'
   if (path.startsWith('/blog/')) return '0.7'
-  if (path === '/wellness' || path === '/about') return '0.6'
   return '0.8'
 }

@@ -23,9 +23,9 @@ export default function BlogPostCareerLessons() {
         'Success can mean a career you love, work with purpose, and a community you get to help, not just the next title.',
       ]}
       relatedResources={[
-        { title: 'Industry Pivot Roadmap', url: '/industry-pivot' },
+        { title: 'Free Resources / Industry Pivot', url: '/free-resources#industry-pivot' },
         { title: 'Browse Study Guides', url: '/study-guides' },
-        { title: 'Book Mentorship', url: '/mentorship' },
+        { title: 'MSL Coaching Interest List', url: '/msl-coaching' },
       ]}
     >
       <p>
@@ -83,9 +83,9 @@ export default function BlogPostCareerLessons() {
       <h2>If you are in the middle of rewriting your path</h2>
       <p>
         You do not have to have it all figured out to take the next step. If you are exploring industry, the{' '}
-        <Link to="/industry-pivot">Industry Pivot</Link> roadmap is a place to start. If school or boards still feel heavy, the{' '}
-        <Link to="/study-guides">study guides</Link> are there. And if you want to talk through a chapter that feels messy, you can{' '}
-        <Link to="/mentorship">book a 30-minute mentorship session</Link>.
+        <Link to="/free-resources#industry-pivot">Free Resources</Link> roadmap is a place to start. If school or boards still feel heavy, the{' '}
+        <Link to="/study-guides">study guides</Link> are there. And if you want 1:1 coaching for an MSL pivot, join the{' '}
+        <Link to="/msl-coaching">interest list</Link>.
       </p>
     </BlogPostTemplate>
   )

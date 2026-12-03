@@ -3,12 +3,10 @@ import { Link, useLocation } from 'react-router-dom'
 
 const navLinks = [
   { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
+  { to: '/msl-coaching', label: 'MSL Coaching' },
   { to: '/study-guides', label: 'Study Guides' },
+  { to: '/free-resources', label: 'Free Resources' },
   { to: '/blog', label: 'Blog' },
-  { to: '/industry-pivot', label: 'Industry Pivot' },
-  { to: '/mentorship', label: 'Mentorship' },
-  { to: '/wellness', label: 'Wellness Hub' },
 ]
 
 function isActivePath(pathname, to) {
@@ -21,42 +19,32 @@ export default function Navbar() {
   const location = useLocation()
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-sm bg-brand-mintLight/95 border-b border-brand-skyPastel/50">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-black">
       <nav className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6">
-        <div className="flex items-center gap-3 sm:gap-5 min-h-[5.5rem] sm:min-h-[6.25rem] py-2">
+        <div className="flex items-center gap-3 sm:gap-5 min-h-[4.5rem] sm:min-h-[5rem] py-2">
           <Link
             to="/"
-            className="flex items-center gap-2.5 sm:gap-3 min-w-0 hover:opacity-90 transition-opacity"
-            aria-label="PharmacyGuides, LLC Home"
+            className="min-w-0 shrink-0 hover:opacity-90 transition-opacity"
+            aria-label="PharmacyGuides by Dr. Sarah Mahmood Home"
           >
             <img
-              src="/logo-circle.png?v=2"
-              alt="PharmacyGuides by Dr. Sarah, PharmD RPh"
-              className="h-[4.75rem] w-[4.75rem] sm:h-[5.5rem] sm:w-[5.5rem] rounded-full object-cover shrink-0"
-              width={88}
-              height={88}
+              src="/logo-lockup.png?v=2"
+              alt="PharmacyGuides by Dr. Sarah Mahmood"
+              className="h-11 sm:h-12 md:h-14 w-auto max-w-[min(100%,280px)] sm:max-w-[320px] object-contain object-left"
+              width={320}
+              height={96}
             />
-            <span className="md:hidden flex flex-col justify-center leading-tight min-w-0">
-              <span className="font-display font-bold text-[1.15rem] tracking-tight">
-                <span className="text-slate-900">Pharmacy</span>
-                <span className="text-teal-600">Guides</span>
-              </span>
-              <span className="mt-0.5 text-[0.7rem] font-medium text-slate-500 tracking-wide">
-                by Dr. Sarah
-              </span>
-            </span>
           </Link>
 
-          {/* Desktop nav - fills remaining width */}
-          <div className="hidden md:flex flex-1 items-center justify-between gap-1 min-w-0">
+          <div className="hidden md:flex flex-1 items-center justify-end gap-0.5 lg:gap-1 min-w-0">
             {navLinks.map(({ to, label }) => (
               <Link
                 key={to}
                 to={to}
-                className={`px-3 lg:px-4 py-2 rounded-full text-sm lg:text-[0.95rem] font-medium whitespace-nowrap transition-colors ${
+                className={`px-2.5 lg:px-3.5 py-2 rounded-full text-sm lg:text-[0.95rem] font-medium whitespace-nowrap transition-colors ${
                   isActivePath(location.pathname, to)
-                    ? 'text-accent-700 bg-accent-50 ring-1 ring-inset ring-accent-100'
-                    : 'text-slate-700 hover:text-accent-700 hover:bg-accent-50/60'
+                    ? 'text-teal-200 bg-white/10 ring-1 ring-inset ring-teal-400/30'
+                    : 'text-ivory/75 hover:text-ivory hover:bg-white/5'
                 }`}
               >
                 {label}
@@ -66,7 +54,7 @@ export default function Navbar() {
 
           <button
             type="button"
-            className="md:hidden ml-auto p-2 rounded-lg text-slate-600 hover:bg-white/60"
+            className="md:hidden ml-auto p-2 rounded-lg text-ivory/80 hover:bg-white/10"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
@@ -81,7 +69,7 @@ export default function Navbar() {
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden py-3 border-t border-brand-skyPastel/60">
+          <div className="md:hidden py-3 border-t border-white/10">
             <div className="flex flex-col gap-0.5">
               {navLinks.map(({ to, label }) => (
                 <Link
@@ -89,9 +77,9 @@ export default function Navbar() {
                   to={to}
                   onClick={() => setMobileOpen(false)}
                   className={`px-4 py-2.5 rounded-full text-sm font-medium ${
-                      isActivePath(location.pathname, to)
-                      ? 'text-accent-700 bg-accent-50 ring-1 ring-inset ring-accent-100'
-                      : 'text-slate-700 hover:text-accent-700 hover:bg-accent-50/60'
+                    isActivePath(location.pathname, to)
+                      ? 'text-teal-200 bg-white/10 ring-1 ring-inset ring-teal-400/30'
+                      : 'text-ivory/75 hover:text-ivory hover:bg-white/5'
                   }`}
                 >
                   {label}

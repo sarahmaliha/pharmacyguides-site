@@ -23,9 +23,9 @@ export default function BlogPostSample() {
         'Prepare a clear "why MSL" narrative for every interview.',
       ]}
       relatedResources={[
-        { title: 'Industry Pivot Roadmap', url: '/industry-pivot' },
-        { title: 'Book Mentorship', url: '/mentorship' },
-        { title: 'Resource Vault', url: '/study-guides' },
+        { title: 'Free Resources / Industry Pivot', url: '/free-resources#industry-pivot' },
+        { title: 'MSL Coaching Interest List', url: '/msl-coaching' },
+        { title: 'Browse Study Guides', url: '/study-guides' },
       ]}
     >
       <p>

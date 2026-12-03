@@ -22,17 +22,15 @@ const SHELL_PATH = join(DIST, 'index.html')
 
 /** Substring that must appear in document.title once Helmet has applied. */
 const TITLE_HINTS = {
-  '/': 'PharmacyGuides: Pharmacy Study Guides and Mentorship',
+  '/': 'PharmacyGuides: Study Guides, MSL Coaching',
   '/study-guides': 'Ultimate Bundle',
-  '/industry-pivot': 'Industry Pivot Roadmap',
-  '/wellness': 'Pharmacy Wellness Hub',
-  '/mentorship': 'Pharmacy Mentorship Sessions',
+  '/msl-coaching': 'MSL Coaching Interest List',
+  '/free-resources': 'Free Pharmacy Resources',
   '/blog': 'Blog | PharmacyGuides',
   '/blog/top-5-appe-disease-states': 'Top 5 Disease States',
   '/blog/how-i-paid-off-pharmacy-school-loans': 'Paid Off $220,000',
   '/blog/4-career-lessons-id-give-my-younger-self': '4 Career Lessons',
   '/blog/retail-pharmacy-to-msl': 'Retail Pharmacy to MSL',
-  '/about': 'About PharmacyGuides',
 }
 
 const LOCAL_CHROME_CANDIDATES = [

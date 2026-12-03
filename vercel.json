@@ -5,6 +5,31 @@
       "has": [{ "type": "host", "value": "www.pharmacyguides.net" }],
       "destination": "https://pharmacyguides.net/:path*",
       "permanent": true
+    },
+    {
+      "source": "/mentorship",
+      "destination": "/msl-coaching",
+      "permanent": true
+    },
+    {
+      "source": "/industry-pivot",
+      "destination": "/free-resources",
+      "permanent": true
+    },
+    {
+      "source": "/wellness",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/wellness/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": true
     }
   ],
   "rewrites": [

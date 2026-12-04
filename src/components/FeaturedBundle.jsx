@@ -30,29 +30,16 @@ export default function FeaturedBundle() {
   return (
     <section
       id="ultimate-bundle-home"
-      className="relative overflow-hidden py-16 sm:py-24 bg-gradient-to-br from-white via-ivory to-teal-50/40 border-y border-midnight-100"
+      className="py-16 sm:py-24 bg-ivory border-y border-midnight-100"
     >
-      <div
-        className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-brand-skyPastel/35 blur-3xl"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute -bottom-28 left-0 h-64 w-64 rounded-full bg-brand-blush/50 blur-3xl"
-        aria-hidden
-      />
-
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,280px)_1fr] gap-10 lg:gap-16 items-center">
             <div className="relative mx-auto w-full max-w-[240px] lg:max-w-none">
-              <div
-                className="absolute -inset-5 rounded-3xl bg-gradient-to-br from-teal-200/60 to-brand-skyPastel/40 blur-lg"
-                aria-hidden
-              />
               <img
                 src="/ultimate-bundle-cover.png"
                 alt="Ultimate Pharmacy Bundle 2027 Edition cover by Dr. Sarah, PharmacyGuides"
-                className="relative w-full rounded-2xl shadow-xl shadow-teal-900/10 border border-white/90 object-cover"
+                className="relative w-full rounded-2xl shadow-[0_24px_60px_-28px_rgba(0,0,0,0.55)] border border-midnight-100 object-cover"
                 width={280}
                 height={360}
               />
@@ -62,16 +49,14 @@ export default function FeaturedBundle() {
             </div>
 
             <div className="text-center lg:text-left">
-              <p className="eyebrow mb-3">
-                Created by Dr. Sarah
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 mb-4 leading-tight">
+              <p className="eyebrow mb-3">Created by Dr. Sarah</p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-midnight mb-4 leading-tight">
                 The Ultimate Pharmacy Bundle
               </h2>
-              <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-4">
-                The bestselling study resource from the Traveling PharmD behind @pharmacytoks - high-yield disease-state one-pagers built for pharmacy school, rotations, and boards.
+              <p className="text-midnight-500 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-4">
+                The bestselling study resource from the Traveling PharmD behind @pharmacytoks: high-yield disease-state one-pagers built for pharmacy school, rotations, and boards.
               </p>
-              <p className="text-slate-500 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+              <p className="text-midnight-400 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
                 Organized, concise, and made to make studying feel lighter so you can show up more confident.
               </p>
               <Link
@@ -86,8 +71,8 @@ export default function FeaturedBundle() {
 
         <Reveal delayMs={100}>
           <div className="mt-12 sm:mt-16 max-w-3xl mx-auto">
-            <div className="rounded-2xl bg-white/70 border border-brand-skyPastel/50 px-6 sm:px-10 py-8 sm:py-9 text-center shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-wider text-teal-600/80 mb-4">
+            <div className="lux-card px-6 sm:px-10 py-8 sm:py-9 text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-600/80 mb-4">
                 Loved by pharmacy students
               </p>
               <div
@@ -103,10 +88,10 @@ export default function FeaturedBundle() {
                     </span>
                   ))}
                 </div>
-                <p className="text-slate-700 italic text-sm sm:text-base leading-relaxed">
+                <p className="text-midnight-700 italic text-sm sm:text-base leading-relaxed">
                   &ldquo;{review.quote}&rdquo;
                 </p>
-                <p className="mt-3 text-xs sm:text-sm font-medium text-slate-500">
+                <p className="mt-3 text-xs sm:text-sm font-medium text-midnight-400">
                   - {review.author}
                 </p>
               </div>

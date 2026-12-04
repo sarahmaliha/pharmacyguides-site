@@ -121,4 +121,28 @@ body {
   .btn-secondary-dark {
     @apply inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-ivory transition-colors hover:bg-white/10 hover:border-white/30;
   }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-xl border border-midnight-200 bg-transparent px-5 py-3 text-sm font-semibold text-midnight-700 transition-colors hover:border-teal-400 hover:text-teal-600;
+  }
+
+  .section-ivory {
+    @apply bg-ivory;
+  }
+
+  .section-white {
+    @apply bg-white;
+  }
+
+  .lux-card {
+    @apply rounded-2xl border border-midnight-100 bg-white shadow-[0_10px_40px_-24px_rgba(0,0,0,0.35)] transition-all duration-300;
+  }
+
+  .lux-card:hover {
+    @apply border-teal-200/80 shadow-[0_18px_44px_-22px_rgba(22,138,140,0.35)] -translate-y-0.5;
+  }
+
+  .pull-quote {
+    @apply rounded-2xl border border-accent-100 bg-accent-50/70 px-5 py-4 text-accent-900 italic leading-relaxed;
+  }
 }

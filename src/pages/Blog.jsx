@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { blogPosts } from '../data/blogPosts'
 import Reveal from '../components/Reveal'
+import PageHero from '../components/PageHero'
 
 function formatDate(iso) {
   return new Date(iso).toLocaleDateString('en-US', {
@@ -22,109 +23,86 @@ export default function Blog() {
         />
       </Helmet>
 
-      <section className="relative overflow-hidden py-12 sm:py-16 bg-gradient-to-br from-brand-mintLight via-white to-brand-skyLight/50">
-        <div
-          className="pointer-events-none absolute -top-16 -right-10 h-56 w-56 rounded-full bg-brand-skyPastel/40 blur-2xl"
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute bottom-0 left-0 h-40 w-40 rounded-full bg-teal-200/30 blur-2xl"
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute top-1/3 left-1/2 h-44 w-44 rounded-full bg-brand-blush/40 blur-3xl"
-          aria-hidden
-        />
+      <PageHero
+        eyebrow="Blog · Real talk from the path"
+        title="The path isn’t always linear"
+        description="I’ve been through pharmacy school, APPEs, residency, retail, management, and industry, and I’m still rewriting what “the right path” looks like. Honest notes from the journey, coming soon with more."
+      />
 
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
-            <div className="animate-review-in">
-              <p className="eyebrow mb-2">Blog</p>
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-                The path isn’t always linear
-              </h1>
-              <p className="text-slate-600 text-base sm:text-lg max-w-xl leading-relaxed">
-                I’ve been through pharmacy school, APPEs, residency, retail, management, and industry, and I’m still rewriting what “the right path” looks like. Here you’ll find honest notes from the journey, reminders that it’s okay if yours isn’t a straight line, and more posts coming soon.
-              </p>
+      <section className="py-10 sm:py-12 bg-ivory border-b border-midnight-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto flex w-full max-w-[420px] sm:max-w-[520px] gap-4 sm:gap-5">
+            <div className="relative flex-1 overflow-hidden rounded-2xl border border-midnight-100 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)]">
+              <img
+                src="/blog-hero.jpg"
+                alt="Pharmacist compounding in a sterile cleanroom"
+                className="w-full aspect-[3/4] object-cover"
+                width={280}
+                height={373}
+              />
             </div>
-
-            <div className="mx-auto flex w-full max-w-[420px] sm:max-w-[520px] lg:max-w-none gap-5 sm:gap-6 animate-review-in [animation-delay:120ms]">
-              <div className="relative flex-1">
-                <div className="absolute -inset-2.5 rounded-[1.5rem] bg-gradient-to-br from-teal-100/70 to-brand-skyPastel/40 blur-sm" aria-hidden />
-                <img
-                  src="/blog-hero.jpg"
-                  alt="Pharmacist compounding in a sterile cleanroom"
-                  className="relative w-full aspect-[3/4] object-cover rounded-2xl border border-white/80 shadow-sm"
-                  width={280}
-                  height={373}
-                />
-              </div>
-
-              <div className="relative flex-1">
-                <div className="absolute -inset-2.5 rounded-[1.5rem] bg-gradient-to-br from-teal-100/70 to-brand-skyPastel/40 blur-sm" aria-hidden />
-                <img
-                  src="/blog-graduation.png"
-                  alt="Dr. Sarah, PharmD, RPh in graduation cap and gown"
-                  className="relative w-full aspect-[3/4] object-cover rounded-2xl border border-white/80 shadow-sm"
-                  width={280}
-                  height={373}
-                />
-              </div>
+            <div className="relative flex-1 overflow-hidden rounded-2xl border border-midnight-100 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)]">
+              <img
+                src="/blog-graduation.png"
+                alt="Dr. Sarah Mahmood, PharmD, RPh in graduation cap and gown"
+                className="w-full aspect-[3/4] object-cover"
+                width={280}
+                height={373}
+              />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-12 sm:py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between gap-4 mb-8">
-            <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">Latest posts</h2>
-              <p className="text-slate-600 mt-1">Honest notes from school, loans, rotations, and the path after.</p>
-            </div>
+      <section className="py-12 sm:py-16 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 sm:mb-10">
+            <p className="eyebrow mb-2">Latest</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-midnight">Posts from the journey</h2>
+            <p className="text-midnight-500 mt-2">School, loans, rotations, and the chapters after.</p>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-5">
             {blogPosts.map((post, i) => (
-              <Reveal key={post.slug} delayMs={i * 80}>
-              <Link
-                to={post.path}
-                className="group grid grid-cols-1 md:grid-cols-[220px_1fr] gap-0 overflow-hidden rounded-3xl border border-brand-skyPastel/60 bg-gradient-to-br from-white via-brand-mintLight/40 to-brand-skyLight/30 shadow-sm transition-all hover:-translate-y-1 hover:border-teal-300 hover:shadow-lg"
-              >
-                <div className="relative min-h-[200px] md:min-h-full overflow-hidden bg-slate-100">
-                  {post.image ? (
-                    <img
-                      src={post.image}
-                      alt={post.imageAlt || ''}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 bg-gradient-to-br from-teal-600 to-teal-800" />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/55 via-slate-900/10 to-transparent" aria-hidden />
-                  <p className="absolute left-4 bottom-4 text-xs font-semibold uppercase tracking-wider text-white">
-                    {post.tag || 'Pharmacy'}
-                  </p>
-                </div>
+              <Reveal key={post.slug} delayMs={i * 70}>
+                <Link
+                  to={post.path}
+                  className="group grid grid-cols-1 md:grid-cols-[200px_1fr] gap-0 overflow-hidden lux-card"
+                >
+                  <div className="relative min-h-[180px] md:min-h-full overflow-hidden bg-midnight-100">
+                    {post.image ? (
+                      <img
+                        src={post.image}
+                        alt={post.imageAlt || ''}
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 bg-black" />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" aria-hidden />
+                    <p className="absolute left-4 bottom-4 text-xs font-semibold uppercase tracking-[0.14em] text-ivory">
+                      {post.tag || 'Pharmacy'}
+                    </p>
+                  </div>
 
-                <div className="p-6 sm:p-8">
-                  <time dateTime={post.publishedAt} className="block text-sm text-slate-500 mb-2">
-                    {formatDate(post.publishedAt)}
-                  </time>
-                  <h3 className="font-display text-xl sm:text-2xl font-semibold text-slate-900 mb-3 group-hover:text-teal-700 transition-colors">
-                    {post.title}
-                  </h3>
-                  <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-5">
-                    {post.excerpt || post.description}
-                  </p>
-                  <span className="inline-flex items-center text-teal-600 font-semibold group-hover:text-teal-700">
-                    Read the full post
-                    <span className="ml-1 transition-transform group-hover:translate-x-1" aria-hidden>
-                      →
+                  <div className="p-6 sm:p-8">
+                    <time dateTime={post.publishedAt} className="block text-sm text-midnight-400 mb-2">
+                      {formatDate(post.publishedAt)}
+                    </time>
+                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-midnight mb-3 group-hover:text-teal-600 transition-colors">
+                      {post.title}
+                    </h3>
+                    <p className="text-midnight-500 text-base leading-relaxed mb-5">
+                      {post.excerpt || post.description}
+                    </p>
+                    <span className="inline-flex items-center text-teal-600 font-semibold group-hover:text-teal-500">
+                      Read the full post
+                      <span className="ml-1 transition-transform group-hover:translate-x-1" aria-hidden>
+                        →
+                      </span>
                     </span>
-                  </span>
-                </div>
-              </Link>
+                  </div>
+                </Link>
               </Reveal>
             ))}
           </div>

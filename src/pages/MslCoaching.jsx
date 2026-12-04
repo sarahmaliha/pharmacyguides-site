@@ -48,7 +48,7 @@ export default function MslCoaching() {
                 <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ivory mb-3">
                   MSL Coaching
                 </h1>
-                <p className="text-ivory/65 text-base sm:text-lg leading-relaxed">
+                <p className="text-ivory/80 text-base sm:text-lg leading-relaxed">
                   1:1 coaching for pharmacists ready to pivot into Medical Affairs. Interest list and DMs only until launch.
                 </p>
               </div>
@@ -115,7 +115,7 @@ export default function MslCoaching() {
                 <h2 className="font-display text-2xl font-bold text-ivory mb-2">
                   Join the interest list
                 </h2>
-                <p className="text-ivory/55 text-sm sm:text-base">
+                <p className="text-ivory/75 text-sm sm:text-base">
                   No enrollment, no pricing on-site yet. You’ll hear from me when the founding cohort opens.
                 </p>
               </div>
@@ -129,7 +129,7 @@ export default function MslCoaching() {
 
           <Reveal delayMs={160}>
             <div className="text-center border-t border-white/10 pt-10 pb-4">
-              <p className="text-ivory/55 text-sm mb-4">Prefer to reach out directly?</p>
+              <p className="text-ivory/75 text-sm mb-4">Prefer to reach out directly?</p>
               <div className="flex flex-wrap justify-center gap-3">
                 <a
                   href={INSTAGRAM}

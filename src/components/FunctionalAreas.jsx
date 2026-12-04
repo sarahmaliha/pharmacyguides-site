@@ -85,13 +85,13 @@ const areas = [
 
 export default function FunctionalAreas() {
   return (
-    <section id="functional-areas" className="py-16 sm:py-24 bg-brand-skyLight/50 scroll-mt-24">
+    <section id="functional-areas" className="py-16 sm:py-24 bg-ivory scroll-mt-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-midnight">
             Understand the Functional Areas of the Pharma World
           </h2>
-          <p className="mt-4 text-slate-600">
+          <p className="mt-4 text-midnight-500">
             Where pharmacists can apply their expertise beyond the pharmacy, from Medical Affairs to R&D, regulatory, and more.
           </p>
         </div>
@@ -99,14 +99,14 @@ export default function FunctionalAreas() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {areas.map((area, i) => (
             <Reveal key={area.id} delayMs={(i % 4) * 70}>
-              <div className="relative flex flex-col h-full bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:border-teal-200 hover:-translate-y-1 transition-all">
+              <div className="relative flex flex-col h-full lux-card p-6">
                 <div className="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4 border border-teal-100 flex-shrink-0">
                   {area.icon}
                 </div>
-                <h3 className="font-display font-semibold text-slate-900 text-lg mb-2">
+                <h3 className="font-display font-semibold text-midnight text-lg mb-2">
                   {area.title}
                 </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-midnight-500 leading-relaxed">
                   {area.description}
                 </p>
               </div>

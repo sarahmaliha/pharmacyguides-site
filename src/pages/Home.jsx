@@ -10,25 +10,28 @@ const DOORS = [
   {
     n: '01',
     title: 'Study Guides',
+    blurb: 'Made for pharmacy students: high-yield one-pagers for class, rotations, and boards.',
     to: '/study-guides',
-    tone: 'bg-dusty-50 hover:bg-dusty-100/80',
-    num: 'text-dusty-400',
+    tone: 'bg-[#E8EEF2] hover:bg-[#DCE6EC]',
+    num: 'text-dusty-500',
     arrow: 'text-teal-600',
   },
   {
     n: '02',
     title: 'MSL Coaching',
+    blurb: '1:1 strategy for pharmacists ready to move into industry.',
     to: '/msl-coaching',
-    tone: 'bg-sage-50 hover:bg-sage-100/80',
-    num: 'text-sage-400',
+    tone: 'bg-[#E7EFEA] hover:bg-[#DBE8E0]',
+    num: 'text-sage-500',
     arrow: 'text-teal-600',
   },
   {
     n: '03',
     title: 'Free Resources',
+    blurb: 'Starter guides, career tools, and an industry roadmap when you want a head start.',
     to: '/free-resources',
-    tone: 'bg-accent-50 hover:bg-accent-100/70',
-    num: 'text-accent-400',
+    tone: 'bg-[#F3E8EE] hover:bg-[#EBDCE5]',
+    num: 'text-accent-500',
     arrow: 'text-accent-500',
   },
 ]
@@ -60,86 +63,101 @@ export default function Home() {
         <title>PharmacyGuides: Study Guides, MSL Coaching & Free Resources</title>
         <meta
           name="description"
-          content="PharmacyGuides by Dr. Sarah Mahmood: high-yield study guides, MSL coaching for pharmacists, and free industry pivot resources."
+          content="PharmacyGuides by Dr. Sarah Mahmood: high-yield study guides for pharmacy students, MSL coaching for pharmacists, and free career resources."
         />
       </Helmet>
 
       <Hero />
 
-      <section className="bg-ivory px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <section className="bg-ivory px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
         <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
           {DOORS.map((door, i) => (
             <Reveal key={door.title} delayMs={i * 60}>
               <Link
                 to={door.to}
-                className={`group flex items-start justify-between gap-4 rounded-2xl ${door.tone} px-5 py-6 sm:px-6 sm:py-7 transition-colors hover:-translate-y-0.5`}
+                className={`group flex flex-col justify-between min-h-[9.5rem] rounded-2xl ${door.tone} px-5 py-5 sm:px-6 sm:py-6 transition-colors hover:-translate-y-0.5`}
               >
-                <div>
-                  <p className={`text-sm font-semibold tabular-nums mb-3 ${door.num}`}>{door.n}</p>
+                <div className="flex items-start justify-between gap-3">
+                  <p className={`text-sm font-semibold tabular-nums ${door.num}`}>{door.n}</p>
+                  <span
+                    className={`shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${door.arrow}`}
+                  >
+                    <ArrowIcon />
+                  </span>
+                </div>
+                <div className="mt-6">
                   <h2 className="font-display text-lg sm:text-xl font-bold text-midnight">
                     {door.title}
                   </h2>
+                  <p className="mt-1.5 text-sm text-midnight-500 leading-relaxed">
+                    {door.blurb}
+                  </p>
                 </div>
-                <span
-                  className={`mt-1 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${door.arrow}`}
-                >
-                  <ArrowIcon />
-                </span>
               </Link>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section id="about" className="scroll-mt-28 bg-white py-14 sm:py-20">
+      <section className="bg-black text-ivory py-12 sm:py-16">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
+          <Reveal>
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-teal-300 mb-5">
+              The standard
+            </p>
+            <p className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold leading-snug text-ivory">
+              Know your worth. Build with strategy.{' '}
+              <span className="text-teal-300">Never settle for less than you deserve.</span>
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="about" className="scroll-mt-28 bg-white py-12 sm:py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col sm:flex-row sm:items-start gap-8 sm:gap-10">
-              <div className="mx-auto sm:mx-0 flex-shrink-0 w-36 h-36 sm:w-40 sm:h-40">
+            <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-12 items-center">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 <img
-                  src="/sarah-headshot.png?v=6"
-                  alt="Dr. Sarah Mahmood, PharmD, RPh, founder of PharmacyGuides"
-                  className="w-full h-full object-contain"
-                  width={160}
-                  height={160}
+                  src="/hero-graduation.jpg?v=4"
+                  alt="Dr. Sarah Mahmood in doctoral graduation regalia"
+                  className="w-full aspect-[3/4] object-cover object-center rounded-2xl shadow-[0_24px_50px_-28px_rgba(0,0,0,0.55)]"
+                />
+                <img
+                  src="/blog-hero.jpg"
+                  alt="Pharmacy compounding cleanroom"
+                  className="w-full aspect-[3/4] object-cover rounded-2xl mt-8 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.55)]"
                 />
               </div>
-              <div className="text-center sm:text-left">
+              <div>
                 <p className="eyebrow mb-3">Meet Dr. Sarah Mahmood</p>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-midnight mb-4">
                   Built from the path I actually walked
                 </h2>
-                <div className="space-y-4 text-midnight-500 text-base sm:text-lg leading-relaxed max-w-2xl">
+                <div className="space-y-4 text-midnight-500 text-base sm:text-lg leading-relaxed">
                   <p>
                     I&apos;m Dr. Sarah Mahmood, PharmD, RPh, the Traveling PharmD behind @pharmacytoks. I built PharmacyGuides because pharmacy school, boards, and career pivots are a lot, and I wanted clearer tools for the people living it.
                   </p>
                   <p>
-                    My path went from clinical pharmacy into an MSL role in industry. That bridge is what this brand is about: high-yield study guides for school and licensure, free career resources, and coaching for pharmacists ready for Medical Affairs.
+                    Student overwhelm to systems that work. Clinical to MSL. That bridge is the brand: high-yield study guides for pharmacy school, free career resources, and coaching when you&apos;re ready for Medical Affairs.
                   </p>
                 </div>
-                <div className="mt-6 flex flex-wrap justify-center sm:justify-start gap-3">
-                  <a
-                    href="https://www.tiktok.com/@pharmacytoks"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-midnight-200 text-midnight-700 font-semibold text-sm hover:border-teal-400 hover:text-teal-600 transition-colors"
-                  >
+                <blockquote className="pull-quote mt-6 not-italic">
+                  <span className="italic">
+                    “I want you confident, strategic, and done apologizing for wanting more.”
+                  </span>
+                  <footer className="mt-2 text-sm font-medium text-accent-700">
+                    - Dr. Sarah Mahmood
+                  </footer>
+                </blockquote>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a href="https://www.tiktok.com/@pharmacytoks" target="_blank" rel="noopener noreferrer" className="btn-ghost">
                     TikTok
                   </a>
-                  <a
-                    href="https://www.instagram.com/pharmacytoks"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-midnight-200 text-midnight-700 font-semibold text-sm hover:border-teal-400 hover:text-teal-600 transition-colors"
-                  >
+                  <a href="https://www.instagram.com/pharmacytoks" target="_blank" rel="noopener noreferrer" className="btn-ghost">
                     Instagram
                   </a>
-                  <a
-                    href="https://www.linkedin.com/in/sarah214/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-midnight-200 text-midnight-700 font-semibold text-sm hover:border-teal-400 hover:text-teal-600 transition-colors"
-                  >
+                  <a href="https://www.linkedin.com/in/sarah214/" target="_blank" rel="noopener noreferrer" className="btn-ghost">
                     LinkedIn
                   </a>
                 </div>
@@ -151,36 +169,44 @@ export default function Home() {
 
       <FeaturedBundle />
 
-      <section className="relative overflow-hidden py-14 sm:py-20 bg-white">
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8 sm:mb-10">
-              <div>
-                <p className="eyebrow mb-2">Also on the site</p>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-midnight">
-                  Read the blog
-                </h2>
+            <div className="lux-card overflow-hidden grid grid-cols-1 md:grid-cols-[220px_1fr]">
+              <div className="relative min-h-[180px] md:min-h-full">
+                <img
+                  src="/blog-appe-preview.jpg"
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-black/50" aria-hidden />
               </div>
-              <Link
-                to="/blog"
-                className="inline-flex items-center gap-1.5 text-teal-600 font-semibold text-sm hover:text-teal-500 transition-colors"
-              >
-                All posts <ArrowIcon className="w-4 h-4" />
-              </Link>
+              <div className="p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+                <div>
+                  <p className="eyebrow mb-3">From the journey</p>
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-midnight mb-3">
+                    Read the blog
+                  </h2>
+                  <p className="text-midnight-500 text-base sm:text-lg max-w-xl leading-relaxed">
+                    APPE tips, loan payoff, career lessons, and the retail-to-MSL path: practical posts with personality.
+                  </p>
+                </div>
+                <Link
+                  to="/blog"
+                  className="btn-shimmer inline-flex items-center justify-center gap-2 shrink-0 px-6 py-3.5 rounded-xl bg-teal-500 text-white font-semibold text-sm hover:bg-teal-400 transition-colors"
+                >
+                  All posts <ArrowIcon className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
-          </Reveal>
-          <Reveal delayMs={60}>
-            <p className="text-midnight-500 text-base sm:text-lg max-w-2xl leading-relaxed">
-              APPE tips, loan payoff stories, career lessons, and the retail-to-MSL path: practical posts from someone who’s lived them.
-            </p>
           </Reveal>
         </div>
       </section>
 
-      <section className="relative overflow-hidden py-16 sm:py-24 bg-ivory">
-        <div className="relative max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 bg-ivory">
+        <div className="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="text-center mb-8 sm:mb-10">
+            <div className="text-center mb-7">
               <p className="eyebrow mb-2">Get in touch</p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-midnight mb-3">
                 Have a question?
@@ -196,27 +222,37 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 bg-black text-ivory">
+      <section className="relative overflow-hidden py-16 sm:py-20 bg-black text-ivory">
+        <img
+          src="/blog-hero.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover opacity-30"
+          aria-hidden
+        />
+        <div className="absolute inset-0 bg-black/75" aria-hidden />
         <Reveal>
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3">
-              Ready for your next chapter?
+          <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-teal-300 mb-4">
+              Next chapter
+            </p>
+            <h2 className="font-display text-2xl sm:text-4xl font-bold mb-4">
+              Pick your next move
             </h2>
-            <p className="text-ivory/55 mb-8">
-              Study smarter with the guides, or join the MSL coaching interest list when you’re ready to pivot.
+            <p className="text-ivory/85 mb-8 max-w-xl mx-auto">
+              Crush class and boards with the guides, or join the MSL coaching interest list when you&apos;re ready to pivot.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link
-                to="/msl-coaching"
+                to="/study-guides"
                 className="btn-shimmer inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-teal-500 text-white font-semibold text-sm hover:bg-teal-400 transition-colors"
               >
-                Explore MSL Coaching
+                Shop Study Guides
               </Link>
               <Link
-                to="/study-guides"
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-white/25 text-ivory font-semibold text-sm hover:bg-white/5 transition-colors"
+                to="/msl-coaching"
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-white/40 text-ivory font-semibold text-sm hover:bg-white/10 transition-colors"
               >
-                Shop Study Guides
+                Explore MSL Coaching
               </Link>
             </div>
           </div>

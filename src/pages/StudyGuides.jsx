@@ -1,6 +1,7 @@
 import { useRef, useEffect, useState } from 'react'
 import ResourceLibrary from '../components/ResourceLibrary'
 import Reveal from '../components/Reveal'
+import PageHero from '../components/PageHero'
 import { useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { ETSY_SHOP_URL, RELAYED_SHOP_URL, ULTIMATE_BUNDLE_ETSY_URL, ULTIMATE_BUNDLE_RELAYED_URL } from '../data/etsyStudyGuides'
@@ -36,14 +37,19 @@ function ShopButtons({
   className = '',
   relayedUrl = RELAYED_SHOP_URL,
   etsyUrl = ETSY_SHOP_URL,
+  onDark = false,
 }) {
+  const secondaryClass = onDark
+    ? 'inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-white/40 text-ivory font-semibold text-sm hover:bg-white/10 hover:border-white/70 focus:outline-none focus:ring-2 focus:ring-teal-400 focus:ring-offset-2 focus:ring-offset-black transition-all'
+    : 'inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-midnight-200 text-midnight-700 font-semibold text-sm hover:border-teal-400 hover:text-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-400 focus:ring-offset-2 transition-all'
+
   return (
     <div className={`flex flex-wrap gap-3 ${className}`}>
       <a
         href={relayedUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn-shimmer inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-teal-600 text-white font-semibold text-sm hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition-colors"
+        className="btn-shimmer inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-teal-500 text-white font-semibold text-sm hover:bg-teal-400 focus:outline-none focus:ring-2 focus:ring-teal-400 focus:ring-offset-2 transition-colors shadow-glow"
       >
         Shop on RelayED
         <ExternalIcon />
@@ -52,7 +58,7 @@ function ShopButtons({
         href={etsyUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border-2 border-teal-500 text-teal-700 font-semibold text-sm hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition-all hover:-translate-y-0.5"
+        className={secondaryClass}
       >
         Shop on Etsy
         <ExternalIcon />
@@ -183,50 +189,35 @@ export default function StudyGuides() {
         </div>
       )}
 
-      {/* 1. Hero */}
-      <section className="relative py-12 sm:py-16 overflow-hidden bg-gradient-to-b from-brand-mintLight via-brand-skyLight/40 to-white">
-        <div
-          className="pointer-events-none absolute -top-12 right-[8%] h-52 w-52 rounded-full bg-brand-blush/50 blur-3xl"
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute bottom-0 left-[4%] h-44 w-44 rounded-full bg-brand-peach/40 blur-3xl"
-          aria-hidden
-        />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="eyebrow mb-2">
-            Digital Guides
-          </p>
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4 max-w-3xl">
-            Study Guides & Clinical Resources
-          </h1>
-          <p className="text-slate-600 text-base sm:text-lg max-w-2xl mb-8">
-            Concise, high-yield pharmacy study tools for NAPLEX, MPJE, and rotations, available on RelayED and Etsy. Same guides, your choice of shop.
-          </p>
-          <ShopButtons />
+      <PageHero
+        eyebrow="Digital Guides · by Dr. Sarah"
+        title="Study guides that make pharmacy feel lighter"
+        description="Concise, high-yield tools for NAPLEX, MPJE, and rotations. Same guides on RelayED and Etsy: pick the shop that works for you."
+      >
+        <div>
+          <ShopButtons onDark />
           <button
             type="button"
-                onClick={() => setSampleOpen(true)}
-                className="link-underline mt-4 inline-flex items-center text-teal-600 font-semibold text-sm hover:text-teal-700"
-              >
-                Preview a free sample one-pager (Diabetes) →
+            onClick={() => setSampleOpen(true)}
+            className="link-underline mt-5 inline-flex items-center text-teal-300 font-semibold text-sm hover:text-teal-200"
+          >
+            Preview a free sample one-pager (Diabetes) →
           </button>
         </div>
-      </section>
+      </PageHero>
 
       {/* 2. Featured: Ultimate Pharmacy Bundle */}
       <section
         id="ultimate-bundle"
-        className="py-14 sm:py-20 border-t border-slate-200/80 scroll-mt-24"
+        className="py-14 sm:py-20 bg-white scroll-mt-24"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <div className="relative mx-auto lg:mx-0 w-full max-w-md">
-              <div className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-teal-100/80 to-brand-skyPastel/50 blur-sm" aria-hidden />
               <img
                 src="/ultimate-bundle-cover.png"
                 alt="Ultimate Pharmacy Bundle 2027 Edition cover by PharmacyGuides, Dr. Sarah, PharmD RPh"
-                className="relative w-full rounded-2xl shadow-lg border border-slate-200/80 object-cover"
+                className="relative w-full rounded-2xl shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)] border border-midnight-100 object-cover"
                 width={800}
                 height={1000}
               />
@@ -236,16 +227,14 @@ export default function StudyGuides() {
             </div>
 
             <div>
-              <p className="eyebrow mb-2">
-                Featured
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 mb-4">
+              <p className="eyebrow mb-2">Featured</p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-midnight mb-4">
                 The Ultimate Pharmacy Bundle
               </h2>
-              <p className="text-slate-600 mb-6 leading-relaxed">
-                Your all-in-one companion for pharmacy school and board prep. It's an organized compilation of disease-state one-pagers covering 80+ topics, so you can study smarter, quiz with classmates, and walk into exam day with less overwhelm.
+              <p className="text-midnight-500 mb-6 leading-relaxed">
+                Your all-in-one companion for pharmacy school and board prep. An organized compilation of disease-state one-pagers covering 80+ topics, so you can study smarter, quiz with classmates, and walk into exam day with less overwhelm.
               </p>
-              <ul className="space-y-2.5 text-slate-700 mb-8">
+              <ul className="space-y-2.5 text-midnight-700 mb-8">
                 {[
                   'High-yield disease-state coverage in one download',
                   'Layouts built for quick review and quizzing',
@@ -267,23 +256,22 @@ export default function StudyGuides() {
         </div>
       </section>
 
-      {/* 3. What's inside */}
-      <section className="py-14 sm:py-16 bg-brand-mintLight/50 border-y border-brand-skyPastel/60">
+      <section className="py-14 sm:py-16 bg-ivory border-y border-midnight-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-3">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-midnight text-center mb-3">
             What&apos;s Inside
           </h2>
-          <p className="text-slate-600 text-center max-w-2xl mx-auto mb-10">
+          <p className="text-midnight-500 text-center max-w-2xl mx-auto mb-10">
             From infectious disease to cardiology, psychiatry, endocrine, and more, organized the way pharmacists actually need to learn it.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {WHATS_INSIDE.map((card, i) => (
               <Reveal key={card.title} delayMs={(i % 3) * 90}>
-                <div className="hover-lift h-full rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm">
-                  <h3 className="font-display font-semibold text-slate-900 text-lg mb-2">
+                <div className="lux-card h-full p-5 sm:p-6">
+                  <h3 className="font-display font-semibold text-midnight text-lg mb-2">
                     {card.title}
                   </h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">{card.description}</p>
+                  <p className="text-midnight-500 text-sm leading-relaxed">{card.description}</p>
                 </div>
               </Reveal>
             ))}
@@ -291,16 +279,15 @@ export default function StudyGuides() {
         </div>
       </section>
 
-      {/* 4. Origin story */}
-      <section className="py-14 sm:py-20">
+      <section className="py-14 sm:py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 mb-6 lg:mb-8">
-            How This Bundle Came Together
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-midnight mb-6 lg:mb-8">
+            How this bundle came together
           </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-10 items-start">
             <div>
-              <div className="space-y-5 text-slate-600 leading-relaxed">
+              <div className="space-y-5 text-midnight-500 leading-relaxed">
                 <p>
                   As a pharmacy student, I was drowning in dense textbooks and scattered notes, and I needed something clearer. So I started building my own study guides: visual, organized, and actually enjoyable to learn from.
                 </p>
@@ -311,10 +298,10 @@ export default function StudyGuides() {
                   That momentum became PharmacyGuides. Today these digital guides are designed to help you ace pharmacy school, rotations, and boards so you can study smarter, retain more, and move forward with confidence.
                 </p>
               </div>
-              <blockquote className="mt-8 rounded-2xl border border-accent-100 bg-accent-50/60 px-5 py-4 text-accent-900 italic">
+              <blockquote className="pull-quote mt-8">
                 “My mission is to help students spend less time feeling overwhelmed and more time feeling confident in what they know.”
                 <footer className="mt-2 text-sm not-italic font-medium text-accent-700">
-                  - Dr. Sarah, PharmD, RPh
+                  - Dr. Sarah Mahmood, PharmD, RPh
                 </footer>
               </blockquote>
             </div>
@@ -333,7 +320,7 @@ export default function StudyGuides() {
                   Your browser does not support the video tag.
                 </video>
               </div>
-              <p className="mt-3 text-center text-xs text-slate-500 leading-relaxed lg:text-left">
+              <p className="mt-3 text-center text-xs text-midnight-400 leading-relaxed lg:text-left">
                 Hear how the Ultimate Bundle and one-pagers started. Turn your sound on.
               </p>
             </div>
@@ -341,31 +328,30 @@ export default function StudyGuides() {
         </div>
       </section>
 
-      {/* 5. Sample + proof */}
       <section
         ref={reviewsRef}
-        className="py-14 sm:py-16 bg-gradient-to-b from-white to-brand-skyLight/30 border-t border-slate-200/80"
+        className="py-14 sm:py-16 bg-ivory border-t border-midnight-100"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-            <div className="hover-lift rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+            <div className="lux-card p-6 sm:p-8">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-midnight mb-3">
                 See a Sample
               </h2>
-              <p className="text-slate-600 text-sm sm:text-base mb-6">
+              <p className="text-midnight-500 text-sm sm:text-base mb-6">
                 See how a disease-state one-pager actually looks. This Diabetes guide is the same format used throughout the Ultimate Pharmacy Bundle.
               </p>
               <button
                 type="button"
                 onClick={() => setSampleOpen(true)}
-                className="btn-shimmer inline-flex items-center justify-center px-5 py-3 rounded-xl bg-teal-600 text-white font-semibold text-sm hover:bg-teal-700 transition-colors"
+                className="btn-shimmer inline-flex items-center justify-center px-5 py-3 rounded-xl bg-teal-500 text-white font-semibold text-sm hover:bg-teal-400 transition-colors"
               >
                 View sample one-pager
               </button>
             </div>
 
-            <div className="hover-lift rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm flex flex-col">
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+            <div className="lux-card p-6 sm:p-8 flex flex-col">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-midnight mb-3">
                 What Students Are Saying
               </h2>
               <div
@@ -383,8 +369,8 @@ export default function StudyGuides() {
                           <span key={j} className="text-amber-400" aria-hidden>★</span>
                         ))}
                       </div>
-                      <p className="text-slate-600 italic leading-relaxed">&ldquo;{quote}&rdquo;</p>
-                      <p className="mt-3 text-sm font-medium text-slate-500">- {author}</p>
+                      <p className="text-midnight-600 italic leading-relaxed">&ldquo;{quote}&rdquo;</p>
+                      <p className="mt-3 text-sm font-medium text-midnight-400">- {author}</p>
                     </>
                   )
                 })()}
@@ -394,83 +380,62 @@ export default function StudyGuides() {
         </div>
       </section>
 
-      {/* 6. Also available */}
       <section
         id="shop-study-guides"
-        className="py-14 sm:py-20 border-t border-slate-200/80 scroll-mt-24"
+        className="py-14 sm:py-20 bg-white border-t border-midnight-100 scroll-mt-24"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-3">
-            Looking for Something Specific?
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-midnight text-center mb-3">
+            Looking for something specific?
           </h2>
-          <p className="text-slate-600 text-center max-w-2xl mx-auto mb-10">
+          <p className="text-midnight-500 text-center max-w-2xl mx-auto mb-10">
             Browse disease-state bundles, MPJE resources, and select one-pagers in either shop.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-            <div className="hover-lift rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col">
-              <h3 className="font-display font-semibold text-slate-900 text-lg mb-2">
-                Disease-State Bundles
-              </h3>
-              <p className="text-slate-600 text-sm flex-1 mb-4">
-                Focused sets for cardio, pulmonary, ID, psych, endocrine, and more, available on RelayED and Etsy.
-              </p>
-              <div className="flex flex-wrap gap-3 text-sm font-semibold">
-                <a href={RELAYED_SHOP_URL} target="_blank" rel="noopener noreferrer" className="link-underline text-teal-600 hover:text-teal-700">
-                  RelayED →
-                </a>
-                <a href={ETSY_SHOP_URL} target="_blank" rel="noopener noreferrer" className="link-underline text-teal-600 hover:text-teal-700">
-                  Etsy →
-                </a>
+            {[
+              {
+                id: null,
+                title: 'Disease-State Bundles',
+                body: 'Focused sets for cardio, pulmonary, ID, psych, endocrine, and more, available on RelayED and Etsy.',
+              },
+              {
+                id: 'pharmacy-law-mpje-resources',
+                title: 'MPJE Resources',
+                body: 'Virginia MPJE, DC MPJE, and the DC + Virginia bundle, plus federal law one-pagers in the shops.',
+              },
+              {
+                id: null,
+                title: 'Select One-Pagers',
+                body: 'Select clinical one-pagers on RelayED; the full one-pager library is easiest to browse on Etsy.',
+              },
+            ].map((card) => (
+              <div
+                key={card.title}
+                id={card.id || undefined}
+                className={`lux-card p-6 flex flex-col ${card.id ? 'scroll-mt-24' : ''}`}
+              >
+                <h3 className="font-display font-semibold text-midnight text-lg mb-2">{card.title}</h3>
+                <p className="text-midnight-500 text-sm flex-1 mb-4">{card.body}</p>
+                <div className="flex flex-wrap gap-3 text-sm font-semibold">
+                  <a href={RELAYED_SHOP_URL} target="_blank" rel="noopener noreferrer" className="link-underline text-teal-600 hover:text-teal-500">
+                    RelayED →
+                  </a>
+                  <a href={ETSY_SHOP_URL} target="_blank" rel="noopener noreferrer" className="link-underline text-teal-600 hover:text-teal-500">
+                    Etsy →
+                  </a>
+                </div>
               </div>
-            </div>
-
-            <div
-              id="pharmacy-law-mpje-resources"
-              className="hover-lift rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col scroll-mt-24"
-            >
-              <h3 className="font-display font-semibold text-slate-900 text-lg mb-2">
-                MPJE Resources
-              </h3>
-              <p className="text-slate-600 text-sm flex-1 mb-4">
-                Virginia MPJE, DC MPJE, and the DC + Virginia bundle, plus federal law one-pagers in the shops.
-              </p>
-              <div className="flex flex-wrap gap-3 text-sm font-semibold">
-                <a href={RELAYED_SHOP_URL} target="_blank" rel="noopener noreferrer" className="link-underline text-teal-600 hover:text-teal-700">
-                  RelayED →
-                </a>
-                <a href={ETSY_SHOP_URL} target="_blank" rel="noopener noreferrer" className="link-underline text-teal-600 hover:text-teal-700">
-                  Etsy →
-                </a>
-              </div>
-            </div>
-
-            <div className="hover-lift rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col">
-              <h3 className="font-display font-semibold text-slate-900 text-lg mb-2">
-                Select One-Pagers
-              </h3>
-              <p className="text-slate-600 text-sm flex-1 mb-4">
-                Select clinical one-pagers on RelayED; the full one-pager library is easiest to browse on Etsy.
-              </p>
-              <div className="flex flex-wrap gap-3 text-sm font-semibold">
-                <a href={RELAYED_SHOP_URL} target="_blank" rel="noopener noreferrer" className="link-underline text-teal-600 hover:text-teal-700">
-                  RelayED →
-                </a>
-                <a href={ETSY_SHOP_URL} target="_blank" rel="noopener noreferrer" className="link-underline text-teal-600 hover:text-teal-700">
-                  Etsy →
-                </a>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 7. Final shop chooser */}
-      <section className="py-12 sm:py-16 bg-teal-700 text-white">
+      <section className="py-14 sm:py-16 bg-black text-ivory">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3">
-            Ready to Shop?
+            Ready to shop?
           </h2>
-          <p className="text-teal-50/90 mb-8">
+          <p className="text-ivory/80 mb-8">
             Same PharmacyGuides resources. Pick the storefront that works for you.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
@@ -478,7 +443,7 @@ export default function StudyGuides() {
               href={RELAYED_SHOP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white text-teal-800 font-semibold text-sm hover:bg-teal-50 transition-colors"
+              className="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-teal-500 text-white font-semibold text-sm hover:bg-teal-400 transition-colors"
             >
               Shop RelayED
               <ExternalIcon />
@@ -487,17 +452,12 @@ export default function StudyGuides() {
               href={ETSY_SHOP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border-2 border-white/80 text-white font-semibold text-sm hover:bg-teal-600 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-white/25 text-ivory font-semibold text-sm hover:bg-white/5 transition-colors"
             >
               Shop Etsy
               <ExternalIcon />
             </a>
           </div>
-          <p className="mt-6 text-xs text-teal-100/80">
-            <a href={RELAYED_SHOP_URL} className="underline-offset-2 hover:underline" target="_blank" rel="noopener noreferrer">myrelayed.com/pharmacyguides</a>
-            {' · '}
-            <a href={ETSY_SHOP_URL} className="underline-offset-2 hover:underline" target="_blank" rel="noopener noreferrer">etsy.com/shop/PharmacyGuides</a>
-          </p>
         </div>
       </section>
 

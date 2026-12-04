@@ -29,27 +29,54 @@ export default function Blog() {
         description="I’ve been through pharmacy school, APPEs, residency, retail, management, and industry, and I’m still rewriting what “the right path” looks like. Honest notes from the journey, coming soon with more."
       />
 
-      <section className="py-10 sm:py-12 bg-ivory border-b border-midnight-100">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto flex w-full max-w-[420px] sm:max-w-[520px] gap-4 sm:gap-5">
-            <div className="relative flex-1 overflow-hidden rounded-2xl border border-midnight-100 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)]">
-              <img
-                src="/blog-hero.jpg"
-                alt="Pharmacist compounding in a sterile cleanroom"
-                className="w-full aspect-[3/4] object-cover"
-                width={280}
-                height={373}
-              />
-            </div>
-            <div className="relative flex-1 overflow-hidden rounded-2xl border border-midnight-100 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)]">
-              <img
-                src="/blog-graduation.png"
-                alt="Dr. Sarah Mahmood, PharmD, RPh in graduation cap and gown"
-                className="w-full aspect-[3/4] object-cover"
-                width={280}
-                height={373}
-              />
-            </div>
+      <section className="py-12 sm:py-16 bg-ivory border-b border-midnight-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 sm:mb-8 text-center">
+            <p className="eyebrow mb-2">Behind the path</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-midnight">
+              Moments from the journey
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6 items-start">
+            {[
+              {
+                src: '/blog-hero.jpg',
+                alt: 'Pharmacist compounding in a sterile cleanroom',
+                object: 'object-center',
+                lift: '',
+              },
+              {
+                src: '/blog-graduation.png',
+                alt: 'Dr. Sarah Mahmood, PharmD, RPh in graduation cap and gown',
+                object: 'object-[center_20%]',
+                lift: 'lg:mt-8',
+              },
+              {
+                src: '/blog-event.jpg?v=4',
+                alt: 'Dr. Sarah Mahmood at an industry event',
+                object: 'object-[center_30%]',
+                lift: '',
+              },
+              {
+                src: '/blog-podcast.jpg',
+                alt: 'Dr. Sarah Mahmood recording a podcast for The Next Dose',
+                object: 'object-[center_22%]',
+                lift: 'lg:mt-8',
+              },
+            ].map((photo) => (
+              <figure
+                key={photo.src}
+                className={`group relative overflow-hidden rounded-[1.35rem] sm:rounded-[1.6rem] bg-midnight-100 shadow-[0_22px_50px_-28px_rgba(0,0,0,0.5)] ring-1 ring-black/5 ${photo.lift}`}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  className={`w-full aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-[1.04] ${photo.object}`}
+                  width={360}
+                  height={480}
+                />
+              </figure>
+            ))}
           </div>
         </div>
       </section>

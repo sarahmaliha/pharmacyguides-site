@@ -139,7 +139,7 @@ export default function Home() {
                     I&apos;m Dr. Sarah Mahmood, PharmD, RPh, the Traveling PharmD behind @pharmacytoks. I built PharmacyGuides because pharmacy school, boards, and career pivots are a lot, and I wanted clearer tools for the people living it.
                   </p>
                   <p>
-                    Student overwhelm to systems that work. Clinical to MSL. That bridge is the brand: high-yield study guides for pharmacy school, free career resources, and coaching when you&apos;re ready for Medical Affairs.
+                    PharmacyGuides is that bridge: from student overwhelm to systems that work, and from clinical pharmacy to MSL. High-yield study guides for pharmacy school, free career resources, and coaching when you&apos;re ready for Medical Affairs.
                   </p>
                 </div>
                 <blockquote className="pull-quote mt-6 not-italic">
